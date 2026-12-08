@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Машинка</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 70%, #4CAF50 70%, #388E3C 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Солнце (необязательный элемент пейзажа) */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 40px;
+      right: 80px;
+      width: 70px;
+      height: 70px;
+      background: #FFD700;
+      border-radius: 50%;
+      box-shadow: 0 0 30px #FFA500;
+    }
+
+    /* Дорога (необязательный элемент пейзажа) */
+    .road {
+      position: absolute;
+      bottom: 12%;
+      width: 100%;
+      height: 80px;
+      background: #333;
+      border-top: 4px solid #555;
+      border-bottom: 4px solid #555;
+    }
+
+    /* Разметка на дороге */
+    .road::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      height: 4px;
+      background: repeating-linear-gradient(to right, #fff 0, #fff 40px, transparent 40px, transparent 80px);
+    }
+
+    /* МАШИНКА (Ширина строго 200px) */
+    .car {
+      position: absolute;
+      bottom: calc(12% + 45px);
+      width: 200px;
+      height: 45px;
+      background: #e53935; /* Основной кузов */
+      border-radius: 15px 30px 5px 5px;
+      /* Анимация выезда слева и остановки за 50px до правого края */
+      animation: drive 2.5s ease-out forwards;
+    }
+
+    /* Крыша и окна машинки */
+    .car::before {
+      content: "";
+      position: absolute;
+      top: -30px;
+      left: 30px;
+      width: 110px;
+      height: 32px;
+      background: #b3e5fc; /* Цвет стекол */
+      border: 5px solid #e53935; /* Стойки крыши */
+      border-bottom: none;
+      border-radius: 20px 25px 0 0;
+      /* Средняя стойка между окнами */
+      box-shadow: inset 50px 0 0 -46px #e53935;
+    }
+
+    /* Колеса (оба колеса сделаны одним псевдоэлементом через box-shadow) */
+    .car::after {
+      content: "";
+      position: absolute;
+      bottom: -18px;
+      left: 25px;
+      width: 36px;
+      height: 36px;
+      background: #222; /* Шина */
+      border: 6px solid #ddd; /* Диск */
+      border-radius: 50%;
+      /* Второе колесо смещено вправо на 114px */
+      box-shadow: 114px 0 0 0 #222, 114px 0 0 6px #ddd;
+    }
+
+    /* Анимация движения */
+    @keyframes drive {
+      0% {
+        /* Полностью скрыта за левым краем */
+        left: -220px;
+      }
+      100% {
+        /* 100% ширины экрана минус 200px (ширина авто) минус 50px (отступ справа) */
+        left: calc(100vw - 250px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="road"></div>
+  <div class="car"></div>
+</body>
+</html>
